@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Green West KZ — практический гид по растениям и озеленению в условиях Западного Казахстана.">
+<title>Green West KZ — озеленяем Западный Казахстан</title>
+<style>
+:root{--forest:#173f2b;--green:#477c50;--leaf:#a9c99a;--pale:#edf3e9;--sand:#eee5d4;--ink:#26352b;--muted:#657267;--white:#fff;--shadow:0 14px 40px rgba(25,55,35,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fbfcf8;line-height:1.65}
+a{color:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(23,63,43,.97);backdrop-filter:blur(12px);color:white;padding:15px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.5px;white-space:nowrap}.logo span{color:#b9d7a9}
+nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}nav a{text-decoration:none;font-size:14px;color:#f2f6ef;transition:.2s}nav a:hover{color:#b9d7a9}
+.header-actions{display:flex;align-items:center;gap:10px}.lang{border:1px solid #9cbd91;background:transparent;color:white;border-radius:30px;padding:8px 13px;cursor:pointer}
+.hero{min-height:570px;padding:100px 8%;display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(13,43,26,.92),rgba(13,43,26,.62),rgba(13,43,26,.12)),url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero-inner{max-width:760px}.eyebrow{display:inline-block;color:#d4e7c9;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:700;margin-bottom:18px}
+h1{font-size:clamp(38px,5.4vw,66px);line-height:1.08;letter-spacing:-1.8px;margin-bottom:22px}.hero p{font-size:18px;max-width:650px;color:#eff5eb;margin-bottom:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border:0;border-radius:8px;background:#b8d69f;color:#183b28;text-decoration:none;font-weight:750;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);background:#d0e6bd}.btn-outline{background:transparent;border:1px solid #d5e7ce;color:white;margin-left:9px}.btn-outline:hover{background:rgba(255,255,255,.12);color:white}
+section{padding:82px 8%}.section-head{max-width:720px;margin:0 auto 42px;text-align:center}.kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--green);font-weight:800}.section-head h2{font-size:clamp(29px,4vw,42px);line-height:1.15;color:var(--forest);margin:9px 0 13px;letter-spacing:-.8px}.section-head p{color:var(--muted)}
+.problem{background:var(--sand)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.info-card,.benefit-card{padding:25px;background:rgba(255,255,255,.78);border-radius:14px;border:1px solid rgba(23,63,43,.06)}.emoji{font-size:30px}.info-card h3,.benefit-card h3{color:var(--forest);margin:10px 0 7px}.info-card p,.benefit-card p{color:var(--muted);font-size:14px}
+.plant-tools{display:flex;justify-content:center;margin:-12px auto 30px}.search{width:min(100%,480px);padding:14px 17px;border:1px solid #d5dfd1;border-radius:9px;background:white;font-size:15px;outline-color:var(--green)}
+.plants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.plant-card{display:grid;grid-template-columns: minmax(180px, .85fr) 1.15fr;background:white;border:1px solid #e7ece3;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);min-height:300px}
+.plant-card img{width:100%;height:100%;min-height:300px;object-fit:cover;background:#e5ecdf}.photo-credit{display:block;font-size:10px;color:#718072;text-decoration:none;padding:5px 12px;background:#f7f9f5}.photo-credit:hover{text-decoration:underline}
+.plant-info{padding:25px;display:flex;flex-direction:column;align-items:flex-start}.plant-info h3{font-size:25px;color:var(--forest);line-height:1.2}.latin{font-size:13px;color:#829083;font-style:italic;margin:5px 0 13px}.plant-info p{font-size:14px;color:var(--muted);margin-bottom:16px}
+.plant-tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}.tag{background:var(--pale);color:#355c3e;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:700}
+.more{margin-top:auto;background:var(--forest);color:white;padding:10px 15px;border-radius:7px;border:0;cursor:pointer;font-weight:700}.more:hover{background:var(--green)}
+.details{display:none;margin-top:16px;padding-top:15px;border-top:1px solid #e5ebe2;font-size:13px;color:#566458}.details.open{display:block}.details strong{display:block;color:var(--forest);margin:10px 0 3px}.details p{margin:0 0 8px}
+.no-results{text-align:center;display:none;color:var(--muted);padding:20px}
+.benefits{background:var(--pale)}.benefit-card{text-align:center;background:white}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{background:white;border:1px solid #e8eee5;padding:25px;border-radius:13px}.step-num{font-size:13px;font-weight:800;color:var(--green);letter-spacing:1px}.step h3{color:var(--forest);margin:8px 0}
+.watering{background:var(--sand)}.cta{background:var(--forest);color:white;text-align:center;padding:75px 8%}.cta h2{font-size:clamp(29px,4vw,42px);margin-bottom:12px}.cta p{color:#e2eddf;margin:0 auto 25px;max-width:650px}
+footer{background:#102d1d;color:#dce8d9;padding:36px 8%;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}footer p{font-size:13px;color:#b8c9b5;margin-top:7px}footer nav{gap:15px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}.plants{grid-template-columns:1fr}}
+@media(max-width:700px){header{position:relative;justify-content:center;padding:17px 5%}nav{justify-content:center;gap:12px}nav a{font-size:12px}.hero{min-height:520px;padding:75px 7%}.hero p{font-size:16px}section{padding:62px 6%}.grid,.steps{grid-template-columns:1fr}.plant-card{grid-template-columns:1fr}.plant-card img{height:220px;min-height:220px}.plant-info{padding:21px}.btn-outline{margin:10px 0 0}.hero .btn{margin-bottom:8px}footer{justify-content:center;text-align:center}footer nav{justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home" style="text-decoration:none">🌿 Green <span>West KZ</span></a>
+  <nav aria-label="Основная навигация">
+    <a href="#home">Главная</a><a href="#plants">Растения</a><a href="#planting">Посадка</a><a href="#watering">Полив</a><a href="#about">О проекте</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <span class="eyebrow">Практический гид по озеленению</span>
+    <h1>Зелёный Запад начинается с правильного выбора растений</h1>
+    <p>Жара, сильные ветры, засолённые почвы и нехватка воды усложняют озеленение Западного Казахстана. Green West KZ помогает подобрать растения и разобраться в основах ухода за ними.</p>
+    <a class="btn" href="#plants">Выбрать растение</a>
+    <a class="btn btn-outline" href="#about">О проекте</a>
+  </div>
+</section>
+
+<section class="problem">
+  <div class="section-head"><span class="kicker">Почему это важно</span><h2>Условия Западного Казахстана</h2><p>При выборе растений важно учитывать не только внешний вид, но и особенности местного климата и почвы.</p></div>
+  <div class="grid">
+    <article class="info-card"><div class="emoji">☀️</div><h3>Жаркое лето</h3><p>Высокие температуры усиливают испарение влаги и создают дополнительную нагрузку на растения.</p></article>
+    <article class="info-card"><div class="emoji">💨</div><h3>Сильный ветер</h3><p>Ветер может повреждать молодые саженцы, высушивать почву и переносить песок.</p></article>
+    <article class="info-card"><div class="emoji">🧂</div><h3>Засолённость почвы</h3><p>Избыток солей затрудняет поглощение воды корнями и ограничивает выбор растений.</p></article>
+    <article class="info-card"><div class="emoji">💧</div><h3>Нехватка воды</h3><p>Ограниченные водные ресурсы делают особенно важными экономный полив и сохранение влаги.</p></article>
+  </div>
+</section>
+
+<section id="plants">
+  <div class="section-head"><span class="kicker">Каталог растений</span><h2>Растения для засушливого климата</h2><p>Познакомьтесь с четырьмя видами, которые могут быть полезны при озеленении Западного Казахстана. Условия участка всегда нужно проверять отдельно.</p></div>
+  <div class="plant-tools"><input class="search" id="search" type="search" placeholder="Поиск по растениям…" oninput="searchPlants()" aria-label="Поиск по растениям"></div>
+  <div class="plants" id="plantList">
+    <article class="plant-card" data-name="тамариск тамарикс">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tamarix_ramosissima_%28Tamaricaceae%29_%2853139152639%29.jpg" alt="Тамариск — ветви и цветение" loading="lazy"><a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Tamarix_ramosissima_(Tamaricaceae)_(53139152639).jpg" target="_blank" rel="noopener">Источник фотографии: Wikimedia Commons</a>
+      <div class="plant-info">
+        <h3>Тамариск</h3>
+        <p>Декоративный кустарник или небольшое дерево с тонкими побегами и мелкими листьями. Некоторые виды хорошо переносят засуху и засолённые почвы.</p>
+        <div class="plant-tags"><span class="tag">Засухоустойчивость</span><span class="tag">Солнцелюбивый</span></div>
+        <button class="more" onclick="toggleDetails(this)">Подробнее о растении +</button>
+        <div class="details">
+          <strong>Внешний вид</strong><p>Тонкие ветви, мелкие чешуевидные листья; во время цветения появляются многочисленные мелкие цветки, собранные в соцветия.</p>
+          <strong>Условия выращивания</strong><p>Предпочитает солнечные открытые места. После укоренения многие виды переносят засушливые периоды; молодым растениям нужен регулярный уход.</p>
+          <strong>Как использовать</strong><p>Может использоваться в защитных посадках и декоративном озеленении. Перед посадкой важно уточнить вид и его пригодность для конкретного участка.</p>
+          <strong>На что обратить внимание</strong><p>Некоторые виды тамарикса могут активно распространяться. Выбирайте посадочный материал с учётом местных экологических рекомендаций.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="plant-card" data-name="лох серебристый лох">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Elaeagnus_commutata_%287978638246%29.jpg" alt="Лох серебристый — листья и ветви" loading="lazy"><a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Elaeagnus_commutata_(7978638246).jpg" target="_blank" rel="noopener">Источник фотографии: Wikimedia Commons</a>
+      <div class="plant-info">
+        <h3>Лох серебристый</h3>
+        <p>Кустарник с характерными серебристыми листьями. Подходит для создания живых изгородей и озеленения открытых участков при подходящих условиях.</p>
+        <div class="plant-tags"><span class="tag">Серебристые листья</span><span class="tag">Кустарник</span></div>
+        <button class="more" onclick="toggleDetails(this)">Подробнее о растении +</button>
+        <div class="details">
+          <strong>Внешний вид</strong><p>Листья с обеих сторон покрыты серебристым налётом; растение образует густые побеги и может давать корневую поросль.</p>
+          <strong>Условия выращивания</strong><p>Лучше развивается на солнечных местах. После укоренения переносит недостаток влаги, но молодые посадки нуждаются в поливе.</p>
+          <strong>Как использовать</strong><p>Подходит для живых изгородей, групповых посадок и укрепления отдельных участков почвы.</p>
+          <strong>На что обратить внимание</strong><p>Может активно разрастаться корневой порослью. Оставляйте достаточно места и заранее планируйте уход.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="plant-card" data-name="карагач вяз">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ulmus_pumila.jpg" alt="Карагач — дерево вяза" loading="lazy"><a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Ulmus_pumila.jpg" target="_blank" rel="noopener">Источник фотографии: Wikimedia Commons</a>
+      <div class="plant-info">
+        <h3>Карагач (вяз)</h3>
+        <p>Листопадное дерево, которое часто используют для озеленения населённых пунктов. Может переносить непростые городские условия после укоренения.</p>
+        <div class="plant-tags"><span class="tag">Дерево</span><span class="tag">Тень</span></div>
+        <button class="more" onclick="toggleDetails(this)">Подробнее о растении +</button>
+        <div class="details">
+          <strong>Внешний вид</strong><p>Дерево с раскидистой кроной и небольшими зубчатыми листьями. Обеспечивает тень и может служить ветрозащитным элементом.</p>
+          <strong>Условия выращивания</strong><p>Предпочитает солнечные места. Для хорошего старта саженцу нужны подходящая почва, полив и защита от повреждений.</p>
+          <strong>Как использовать</strong><p>Подходит для парков, дворов и улиц, если есть достаточно пространства для развития кроны и корней.</p>
+          <strong>На что обратить внимание</strong><p>Учитывайте размер взрослого дерева, состояние почвы и доступность воды в первые годы после посадки.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="plant-card" data-name="саксаул">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Haloxylon_ammodendron.jpg" alt="Саксаул — пустынное дерево" loading="lazy"><a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Haloxylon_ammodendron.jpg" target="_blank" rel="noopener">Источник фотографии: Wikimedia Commons</a>
+      <div class="plant-info">
+        <h3>Саксаул</h3>
+        <p>Пустынное древесное растение, приспособленное к засушливой среде. Имеет большое значение для закрепления песков и восстановления пустынных территорий.</p>
+        <div class="plant-tags"><span class="tag">Пустынное растение</span><span class="tag">Засухоустойчивость</span></div>
+        <button class="more" onclick="toggleDetails(this)">Подробнее о растении +</button>
+        <div class="details">
+          <strong>Внешний вид</strong><p>Имеет ветвистые зелёные побеги; листья сильно уменьшены, поэтому фотосинтез происходит преимущественно в зелёных ветвях.</p>
+          <strong>Условия выращивания</strong><p>Приспособлен к сухим пустынным условиям. Для восстановления природных территорий важно использовать местный посадочный материал и соблюдать сезонность.</p>
+          <strong>Как использовать</strong><p>Применяется в проектах по закреплению песков, защите почв и восстановлению пустынных экосистем.</p>
+          <strong>На что обратить внимание</strong><p>Для посадки в природных зонах учитывайте местные правила, происхождение семян и рекомендации специалистов.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+  <p class="no-results" id="noResults">По вашему запросу растения не найдены.</p>
+</section>
+
+<section class="benefits" id="about">
+  <div class="section-head"><span class="kicker">О проекте</span><h2>Зачем нужен Green West KZ?</h2><p>Проект помогает сделать информацию об озеленении более понятной и доступной для жителей Западного Казахстана.</p></div>
+  <div class="grid">
+    <article class="benefit-card"><div class="emoji">🌱</div><h3>Осознанный выбор</h3><p>Информация о видах растений и условиях, которые им подходят.</p></article>
+    <article class="benefit-card"><div class="emoji">💧</div><h3>Экономия воды</h3><p>Простые идеи по сохранению влаги и более разумному поливу.</p></article>
+    <article class="benefit-card"><div class="emoji">📖</div><h3>Понятные советы</h3><p>Краткие объяснения и практические рекомендации без сложных терминов.</p></article>
+    <article class="benefit-card"><div class="emoji">🌍</div><h3>Забота о регионе</h3><p>Поддержка более устойчивого и продуманного озеленения.</p></article>
+  </div>
+</section>
+
+<section id="planting">
+  <div class="section-head"><span class="kicker">Практическое руководство</span><h2>С чего начать посадку?</h2><p>Несколько базовых шагов, которые помогут подготовиться к озеленению участка.</p></div>
+  <div class="steps">
+    <article class="step"><span class="step-num">ШАГ 01</span><h3>Изучите участок</h3><p>Оцените освещённость, направление ветра, тип почвы и наличие засоления.</p></article>
+    <article class="step"><span class="step-num">ШАГ 02</span><h3>Подберите растение</h3><p>Сравните потребности растения с условиями участка. Учитывайте размер взрослого растения.</p></article>
+    <article class="step"><span class="step-num">ШАГ 03</span><h3>Запланируйте уход</h3><p>Подготовьте место для посадки и продумайте полив, особенно в период укоренения.</p></article>
+  </div>
+</section>
+
+<section class="watering" id="watering">
+  <div class="section-head"><span class="kicker">Рациональное использование воды</span><h2>Полив и сохранение влаги</h2><p>Даже устойчивые к засухе растения нуждаются в правильном уходе, особенно в первые сезоны.</p></div>
+  <div class="grid">
+    <article class="info-card"><div class="emoji">💧</div><h3>Капельный полив</h3><p>Помогает направлять воду к корневой зоне и уменьшать потери при испарении.</p></article>
+    <article class="info-card"><div class="emoji">🍂</div><h3>Мульчирование</h3><p>Органическая мульча помогает уменьшить испарение и защищает поверхность почвы.</p></article>
+    <article class="info-card"><div class="emoji">🌅</div><h3>Время полива</h3><p>Полив ранним утром или вечером обычно помогает сократить испарение в жаркие часы.</p></article>
+    <article class="info-card"><div class="emoji">🌿</div><h3>Уход за саженцами</h3><p>Следите за влажностью почвы и состоянием растений, корректируя полив по погоде.</p></article>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Начните озеленять свою территорию</h2>
+  <p>Правильный выбор растений и внимательное отношение к воде — важные шаги к более зелёному Западному Казахстану.</p>
+  <a href="#plants" class="btn">Посмотреть каталог растений</a>
+</section>
+</main>
+
+<footer>
+  <div><a class="logo" href="#home" style="text-decoration:none">🌿 Green <span>West KZ</span></a><p>Индивидуальный проект об устойчивом озеленении Западного Казахстана.</p></div>
+  <nav><a href="#home">Главная</a><a href="#plants">Растения</a><a href="#planting">Посадка</a><a href="#watering">Полив</a></nav>
+  <p>© 2026 Green West KZ</p>
+</footer>
+<script>
+function toggleDetails(button){
+ const panel=button.nextElementSibling;
+ const open=panel.classList.toggle('open');
+ button.textContent=open?'Скрыть подробности −':'Подробнее о растении +';
+}
+function searchPlants(){
+ const q=document.getElementById('search').value.trim().toLocaleLowerCase('ru');
+ let count=0;
+ document.querySelectorAll('.plant-card').forEach(card=>{
+  const match=card.innerText.toLocaleLowerCase('ru').includes(q);
+  card.style.display=match?'grid':'none';
+  if(match)count++;
+ });
+ document.getElementById('noResults').style.display=count?'none':'block';
+}
+</script>
+</body>
+</html>
